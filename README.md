@@ -1,3 +1,4 @@
+
 # FixIt – AI-Powered Issue Reporting and Resolution System
 
 **Report. Resolve. Improve.**
@@ -84,25 +85,18 @@ for a future development phase.
 
 ## Complaint Management Workflow
 
-Student Reports an Issue
-        |
-        v
-Administrator Reviews Complaint
-        |
-        v
-Complaint Assigned to Staff
-        |
-        v
-Staff Works on the Issue
-        |
-        v
-Staff Submits Resolution Proof
-        |
-        v
-Student Verifies Resolution
-        |
-        v
-Complaint Closed or Reopened
+```mermaid
+flowchart TD
+    A[Student Reports an Issue] --> B[Administrator Reviews Complaint]
+    B --> C[Complaint Assigned to Staff]
+    C --> D[Staff Works on the Issue]
+    D --> E[Staff Submits Resolution Proof]
+    E --> F[Student Verifies Resolution]
+    F --> G{Issue Resolved?}
+    G -->|Yes| H[Complaint Closed]
+    G -->|No| I[Complaint Reopened]
+    I --> B
+```
 
 ## Complaint Categories
 
@@ -117,6 +111,8 @@ Complaint Closed or Reopened
 
 ## Technology Stack
 
+### Current Frontend Technologies
+
 | Technology | Purpose |
 |------------|---------|
 | React.js | User interface development |
@@ -130,36 +126,135 @@ Complaint Closed or Reopened
 | Lucide React | Icons |
 | Recharts | Charts and data visualization |
 | LocalStorage | Frontend demonstration data persistence |
+| Vitest | Frontend testing |
+| ESLint | Code quality and linting |
+| Prettier | Code formatting |
 | Git and GitHub | Version control and collaboration |
+
+### Planned Backend and AI Technologies
+
+| Technology | Purpose |
+|------------|---------|
+| Node.js | Backend runtime environment |
+| Express.js | REST API development |
+| MongoDB | Database management |
+| Python | AI and machine learning development |
+| Natural Language Processing (NLP) | Complaint analysis and classification |
+
+Backend, database, and AI technologies are planned for future
+development phases. The final AI models and libraries will be
+selected according to project requirements.
+
+## Project Structure
+
+The project follows a modular repository structure to separate
+different development responsibilities and support future
+integration, scalability, and team collaboration.
+
+```text
+Fix_IT/
+│
+├── Frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── fixit/
+│   │   │   └── ui/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   ├── routes/
+│   │   ├── test/
+│   │   ├── routeTree.gen.ts
+│   │   ├── router.tsx
+│   │   ├── server.ts
+│   │   ├── start.ts
+│   │   └── styles.css
+│   ├── .prettierignore
+│   ├── .prettierrc
+│   ├── components.json
+│   ├── eslint.config.js
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── vitest.config.ts
+│
+├── Backend/
+│   └── .gitkeep
+│
+├── AI/
+│   └── .gitkeep
+│
+├── Security/
+│   └── .gitkeep
+│
+├── ui-ux/
+│   └── .gitkeep
+│
+├── docs/
+│   └── .gitkeep
+│
+├── .gitignore
+├── AGENTS.md
+├── roadmap.md
+└── README.md
+```
+
+### Directory Overview
+
+| Directory | Purpose | Status |
+|-----------|---------|--------|
+| Frontend | User interfaces, dashboards, routing, and client-side functionality | Under Development |
+| Backend | REST APIs, business logic, authentication, and database integration | Planned |
+| AI | Complaint classification, priority recommendations, and intelligent analysis | Planned |
+| Security | Security planning, testing resources, and documentation | Planned |
+| ui-ux | Interface designs, wireframes, prototypes, and design resources | Reserved |
+| docs | Project reports, architecture diagrams, and technical documentation | Reserved |
+
+### Database Organization
+
+MongoDB integration is planned as part of the Backend module.
+
+Database configuration, connection logic, schemas, and models
+will be maintained within the Backend directory. A separate
+database directory is not required.
 
 ## Installation and Setup
 
 ### Prerequisites
+
+Ensure the following tools are installed on your system:
 
 - Node.js
 - npm
 - Git
 - Visual Studio Code (recommended)
 
-### Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/daksh1gupta/Fix-IT.git
+git clone https://github.com/daksh1gupta/Fix_IT.git
 ```
 
-### Navigate to the Project Directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
-cd Fix-IT
+cd Fix_IT
 ```
 
-### Install Dependencies
+### Step 3: Navigate to the Frontend Directory
 
 ```bash
-npm install
+cd Frontend
 ```
 
-### Start the Development Server
+### Step 4: Install Dependencies
+
+```bash
+npm ci
+```
+
+### Step 5: Start the Development Server
 
 ```bash
 npm run dev
@@ -167,11 +262,30 @@ npm run dev
 
 Open the localhost URL displayed in the terminal.
 
-### Build the Application
+The current development server is configured to run at:
+
+```text
+http://localhost:8080
+```
+
+### Step 6: Build the Application
+
+To generate a production build, run:
 
 ```bash
 npm run build
 ```
+
+### Important Notes
+
+- All frontend-related npm commands must be executed from
+  the Frontend directory.
+- The node_modules and dist directories are excluded from
+  version control.
+- The Backend, AI, Security, ui-ux, and docs directories are
+  reserved for future development and documentation.
+- No backend server or database configuration is required
+  to run the current frontend prototype.
 
 ## Development Roadmap
 
@@ -190,15 +304,18 @@ npm run build
 - Administrator portal.
 - Maintenance staff portal.
 - Simulated complaint management workflows.
+- Responsive user interface development.
+- Modular project organization.
 - Frontend testing and UI improvements.
 
 ### Phase 3 - Backend Development
 
 - REST API development.
-- Database integration.
+- MongoDB database integration.
 - Secure authentication.
 - Role-based authorization.
 - Complaint and task management APIs.
+- Frontend and backend integration.
 
 ### Phase 4 - AI Integration
 
@@ -206,6 +323,7 @@ npm run build
 - Priority recommendation.
 - Recurring issue detection.
 - Intelligent analytics.
+- AI-assisted complaint management.
 
 ### Phase 5 - Testing and Deployment
 
@@ -213,19 +331,44 @@ npm run build
 - Functional testing.
 - Performance optimization.
 - Security testing.
+- Bug fixing.
 - Deployment and documentation.
 
 ## Current Development Status
 
 The project is currently in the frontend development phase.
 
+The initial frontend prototype has been developed with
+authentication interfaces, role-based dashboards, complaint
+management workflows, and simulated AI insights.
+
+The repository has been reorganized into separate modules
+to support future backend development, AI integration,
+security implementation, UI/UX improvements, and documentation.
+
 Authentication, complaint management, role-based workflows,
-and AI insights are demonstrated using simulated data and
-browser-based storage.
+and AI insights are currently demonstrated using simulated
+data and browser-based storage.
+
+### Progress Overview
+
+| Module | Status |
+|--------|--------|
+| Project Planning | Completed |
+| Initial Frontend Prototype | Completed |
+| Project Restructuring | Completed Locally |
+| Frontend Improvements | In Progress |
+| Frontend Functional Testing | Pending Verification |
+| Backend Development | Planned |
+| Database Integration | Planned |
+| AI Integration | Planned |
+| Security Implementation | Planned |
+| System Integration | Planned |
+| Final Deployment | Planned |
 
 The current prototype does not provide production-level
-authentication, backend services, or actual AI processing.
-
+authentication, backend services, database connectivity,
+or actual AI processing.
 
 ## Project Team
 
@@ -239,7 +382,7 @@ authentication, backend services, or actual AI processing.
 
 ## Institution
 
-GLA University, Mathura
+**GLA University, Mathura**
 
 Bachelor of Technology in Computer Science and Engineering
 
@@ -251,6 +394,8 @@ Bachelor of Technology in Computer Science and Engineering
 - Automated deadline reminders.
 - Advanced administrative analytics.
 - Multi-institution support.
+- Improved accessibility and user experience.
+- Scalable complaint management infrastructure.
 
 ---
 
