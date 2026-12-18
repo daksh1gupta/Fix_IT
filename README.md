@@ -3,6 +3,8 @@
 
 **Report. Resolve. Improve.**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ## About the Project
 
 FixIt is an intelligent issue reporting and resolution management
@@ -196,6 +198,7 @@ Fix_IT/
 │
 ├── .gitignore
 ├── AGENTS.md
+├── LICENSE
 ├── roadmap.md
 └── README.md
 ```
@@ -342,9 +345,12 @@ The initial frontend prototype has been developed with
 authentication interfaces, role-based dashboards, complaint
 management workflows, and simulated AI insights.
 
-The repository has been reorganized into separate modules
-to support future backend development, AI integration,
+The repository has been successfully reorganized into separate
+modules to support future backend development, AI integration,
 security implementation, UI/UX improvements, and documentation.
+
+The reorganized project structure has been tested locally
+and successfully synchronized with the GitHub repository.
 
 Authentication, complaint management, role-based workflows,
 and AI insights are currently demonstrated using simulated
@@ -356,9 +362,11 @@ data and browser-based storage.
 |--------|--------|
 | Project Planning | Completed |
 | Initial Frontend Prototype | Completed |
-| Project Restructuring | Completed Locally |
+| Project Restructuring | Completed |
+| Frontend Production Build | Successfully Verified |
+| Frontend Functional Testing | Initial Testing Completed |
 | Frontend Improvements | In Progress |
-| Frontend Functional Testing | Pending Verification |
+| MIT License | Added |
 | Backend Development | Planned |
 | Database Integration | Planned |
 | AI Integration | Planned |
@@ -396,6 +404,18 @@ Bachelor of Technology in Computer Science and Engineering
 - Multi-institution support.
 - Improved accessibility and user experience.
 - Scalable complaint management infrastructure.
+
+## License
+
+This project is licensed under the MIT License.
+
+Permission is granted to use, copy, modify, and distribute
+the software in accordance with the terms of the MIT License.
+
+See the [LICENSE](LICENSE) file for complete license terms
+and conditions.
+
+**Copyright (c) 2026 Daksh Gupta**
 
 ---
 
